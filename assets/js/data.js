@@ -7,9 +7,9 @@ window.BINEXLAB = {
     social: [] // e.g. { label: "LinkedIn", url: "https://..." }
   },
   products: [
-    { id: "commerce-studio", name: "Commerce Studio", category: "E-commerce", description: "A simpler way to launch, manage, and grow an online storefront from one workspace.", initials: "CS", theme: "commerce", website: "", demo: "", sample: true, features: ["Storefront management", "Product catalog", "Order workspace"] },
-    { id: "flowdesk", name: "FlowDesk", category: "Business operations", description: "An organized workspace for managing everyday business tasks, processes, and teams.", initials: "FD", theme: "workflow", website: "", demo: "", sample: true, features: ["Process tracking", "Team collaboration", "Task overview"] },
-    { id: "insight-hub", name: "Insight Hub", category: "Analytics", description: "Clear, actionable views of business data to help teams make more informed decisions.", initials: "IH", theme: "insight", website: "", demo: "", sample: true, features: ["Business dashboards", "Reporting", "Performance overview"] }
+    { id: "commerce-studio", name: "Commerce Studio", category: "E-commerce", description: "A simpler way to launch, manage, and grow an online storefront from one workspace.", initials: "CS", theme: "commerce", image: "", imageAlt: "", website: "", demo: "", sample: true, features: ["Storefront management", "Product catalog", "Order workspace"] },
+    { id: "flowdesk", name: "FlowDesk", category: "Business operations", description: "An organized workspace for managing everyday business tasks, processes, and teams.", initials: "FD", theme: "workflow", image: "", imageAlt: "", website: "", demo: "", sample: true, features: ["Process tracking", "Team collaboration", "Task overview"] },
+    { id: "insight-hub", name: "Insight Hub", category: "Analytics", description: "Clear, actionable views of business data to help teams make more informed decisions.", initials: "IH", theme: "insight", image: "", imageAlt: "", website: "", demo: "", sample: true, features: ["Business dashboards", "Reporting", "Performance overview"] }
   ],
   values: [
     { icon: "◎", title: "Purpose-driven products", description: "We start with the problem, not the technology, and focus on creating practical value." },

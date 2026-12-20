@@ -119,6 +119,7 @@ img { display: block; max-width: 100%; }
 .product-visual { position: relative; height: 205px; padding: 26px 25px 0; overflow: hidden; isolation: isolate; background: var(--product-bg); }
 .product-visual::before { content: ""; position: absolute; inset: 0; opacity: .42; background-image: linear-gradient(90deg,#fff5 1px,transparent 1px),linear-gradient(#fff5 1px,transparent 1px); background-size: 22px 22px; }
 .product-visual::after { content: ""; position: absolute; width: 230px; aspect-ratio: 1; right: -70px; top: -95px; border: 1px solid #ffffff9c; border-radius: 50%; z-index: -1; }
+.product-visual.product-photo { padding: 0; }.product-photo img { width: 100%; height: 100%; object-fit: cover; position: relative; }
 .theme-commerce { --product-bg: #f6dce0; --product-accent: #d51e30; --product-tint: #f9e8eb; }
 .theme-workflow { --product-bg: #e7e0e8; --product-accent: #6c4b79; --product-tint: #efe9f0; }
 .theme-insight { --product-bg: #f4e2d8; --product-accent: #ad603e; --product-tint: #f6ede7; }

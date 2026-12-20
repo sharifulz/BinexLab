@@ -26,6 +26,8 @@
   // Illustrative UI previews; replace with actual approved product screenshots later.
   function productVisual(product) {
     const theme = safeTheme(product.theme);
+    const image = photoURL(product.image);
+    if (image) return `<div class="product-visual product-photo theme-${theme}"><img src="${escape(image)}" alt="${escape(product.imageAlt || `${product.name} preview`)}" loading="lazy"></div>`;
     const previews = {
       commerce: `<div class="commerce-preview">${repeat("<div></div>", 6)}</div>`,
       workflow: `<div class="workflow-preview">${repeat(`<div>${repeat("<i></i>", 3)}</div>`, 3)}</div>`,
