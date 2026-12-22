@@ -61,16 +61,62 @@
     $("#value-grid").innerHTML = data.values.map(value => `<article class="value-card"><div class="value-icon" aria-hidden="true">${escape(value.icon)}</div><h3>${escape(value.title)}</h3><p>${escape(value.description)}</p></article>`).join("");
   }
 
-  function founderCard(founder, index) {
+  function founderPortrait(founder, className = "founder-portrait") {
     const photo = photoURL(founder.photo);
-    const linkedin = external(founder.linkedin);
-    const initials = String(index + 1).padStart(2, "0");
-    return `<article class="founder-card"><div class="founder-avatar" aria-hidden="true">${photo ? `<img src="${escape(photo)}" alt="" loading="lazy">` : initials}</div><div><h4>${escape(founder.name)}</h4><p>${escape(founder.role)}</p>${founder.bio ? `<p class="founder-bio">${escape(founder.bio)}</p>` : ""}</div>${linkedin ? `<a class="founder-link" href="${escape(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>` : ""}</article>`;
+    return `<div class="${className}${photo ? "" : " founder-placeholder"}">${photo ? `<img src="${escape(photo)}" alt="Portrait of ${escape(founder.name)}" loading="lazy">` : '<span class="placeholder-person" aria-hidden="true"><i></i><i></i></span>'}</div>`;
+  }
+
+  function chips(items = []) {
+    return items.length ? `<div class="profile-chips">${items.map(item => `<span>${escape(item)}</span>`).join("")}</div>` : "";
+  }
+
+  function founderCard(founder) {
+    return `<article class="founder-card${founder.pending ? " founder-pending" : ""}">${founderPortrait(founder)}<div class="founder-card-body"><div class="founder-role">${escape(founder.role)}</div><h4>${escape(founder.name)}</h4><p class="founder-profession">${escape(founder.profession || "")}</p>${founder.department ? `<p class="founder-department">${escape(founder.department)}</p>` : ""}<p class="founder-bio">${escape(founder.bio || "")}</p>${founder.years ? `<p class="founder-years">${escape(founder.years)}</p>` : ""}<button type="button" class="founder-profile-button" data-founder="${escape(founder.id)}" aria-label="View profile of ${escape(founder.name)}" aria-haspopup="dialog">View profile <span aria-hidden="true">&#8599;</span></button></div></article>`;
   }
 
   function renderFounders() {
     $("#founder-grid").innerHTML = data.founders.map(founderCard).join("");
   }
+
+  function profileList(title, items = []) {
+    if (!items.length) return "";
+    return `<section class="profile-section"><h3>${escape(title)}</h3><ul class="profile-list">${items.map(item => `<li>${escape(item)}</li>`).join("")}</ul></section>`;
+  }
+
+  function profileExperience(items = []) {
+    if (!items.length) return "";
+    return `<section class="profile-section"><h3>Professional experience</h3><div class="profile-timeline">${items.map(item => `<article class="profile-position"><div class="position-heading"><h4>${escape(item.title)}</h4><span>${escape(item.period)}</span></div><p class="position-company">${escape(item.company)}</p><p>${escape(item.description)}</p></article>`).join("")}</div></section>`;
+  }
+
+  function profileSocial(founder) {
+    const links = [["LinkedIn", founder.linkedin], ["GitHub", founder.github]];
+    const available = links.filter(([, url]) => external(url));
+    return available.length ? `<div class="profile-social">${available.map(([label, url]) => `<a class="button button-outline" href="${escape(external(url))}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">&#8599;</span></a>`).join("")}</div>` : "";
+  }
+
+  function founderProfile(founder) {
+    const profileHeader = `<div class="profile-header">${founderPortrait(founder, "profile-portrait")}<div class="profile-header-copy"><div class="founder-role">${escape(founder.role)} · BinexLab</div><h2 id="founder-dialog-title">${escape(founder.name)}</h2><p class="profile-profession">${escape(founder.profession || "")}</p>${founder.department ? `<p class="profile-department">Department: ${escape(founder.department)}</p>` : ""}${founder.years ? `<p class="founder-years">${escape(founder.years)}</p>` : ""}${profileSocial(founder)}</div></div>`;
+    if (founder.pending) return `${profileHeader}<section class="profile-section"><h3>About</h3><p>${escape(founder.bio)}</p><p class="notice">This founder's detailed profile will be available once their information is provided.</p></section>`;
+    return `${profileHeader}<section class="profile-section"><h3>Professional profile</h3><p>${escape(founder.summary || founder.bio || "")}</p>${chips(founder.specialties)}</section>${profileExperience(founder.experience)}${profileList("Career highlights", founder.highlights)}${profileList("Engineering focus", founder.focusAreas)}${founder.skills?.length ? `<section class="profile-section"><h3>Technical expertise</h3>${chips(founder.skills)}</section>` : ""}${profileList("Education", founder.education)}${profileList("Certifications & training", founder.certifications)}`;
+  }
+
+  // One accessible detail dialog is reused for all co-founders, including pending profiles.
+  const founderDialog = $("#founder-dialog");
+  let founderOpener = null;
+  $("#founder-grid").addEventListener("click", event => {
+    const button = event.target.closest("button[data-founder]");
+    if (!button) return;
+    const founder = data.founders.find(item => item.id === button.dataset.founder);
+    if (!founder) return;
+    founderOpener = button;
+    $("#founder-dialog-body").innerHTML = founderProfile(founder);
+    founderDialog.showModal();
+    $("#founder-dialog-body").scrollTop = 0;
+    $(".dialog-close", founderDialog).focus({ preventScroll: true });
+  });
+  $(".dialog-close", founderDialog).addEventListener("click", () => founderDialog.close());
+  founderDialog.addEventListener("click", event => { if (event.target === founderDialog) founderDialog.close(); });
+  founderDialog.addEventListener("close", () => { if (founderOpener) founderOpener.focus({ preventScroll: true }); founderOpener = null; });
 
   function renderContact() {
     const { email, location, social = [] } = data.company;

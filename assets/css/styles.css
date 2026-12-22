@@ -159,3 +159,77 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Co-founder cards and the reusable professional profile dialog. */
+.founder-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.founder-card { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; min-width: 0; background: white; border-radius: 17px; transition: box-shadow .2s, transform .2s; }
+.founder-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.founder-portrait { aspect-ratio: 1; width: 100%; overflow: hidden; background: #f1e8e9; }
+.founder-portrait img, .profile-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.founder-placeholder { display: grid; place-items: center; background: radial-gradient(circle at 50% 20%, #fff7f8, #f0dfe2); }
+.placeholder-person { display: block; width: 100px; height: 100px; position: relative; overflow: hidden; border-radius: 50%; background: #e6c9ce; }
+.placeholder-person i:first-child { position: absolute; width: 36px; height: 36px; background: #fbf0f2; border-radius: 50%; top: 17px; left: 32px; }
+.placeholder-person i:last-child { position: absolute; width: 72px; height: 57px; background: #fbf0f2; border-radius: 40px 40px 8px 8px; bottom: -7px; left: 14px; }
+.founder-card-body { display: flex; flex: 1; flex-direction: column; padding: 21px; }
+.founder-role { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--red); margin-bottom: 7px; }
+.founder-card h4 { font-size: 21px; font-weight: 750; letter-spacing: -.6px; line-height: 1.25; margin: 0; }
+.founder-card .founder-profession { font-weight: 650; color: #514951; line-height: 1.5; margin-top: 5px; font-size: 13px; }
+.founder-card .founder-department { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.founder-card .founder-bio { line-height: 1.75; font-size: 13px; color: var(--muted); margin-block: 13px 12px; }
+.founder-years, .founder-card .founder-years { color: var(--red-dark); font-size: 12px; font-weight: 700; margin-bottom: 15px; }
+.founder-profile-button { margin-top: auto; min-height: 43px; width: 100%; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 750; display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; transition: background .2s, color .2s, border-color .2s; }
+.founder-profile-button:hover { color: white; background: var(--red); border-color: var(--red); }
+.founder-profile-button span { font-size: 17px; color: var(--red); }
+.founder-profile-button:hover span { color: white; }
+.founder-pending .founder-profession { color: var(--muted); }
+
+.founder-dialog { width: min(800px, calc(100% - 32px)); overflow: hidden; max-height: calc(100% - 32px); }
+.founder-dialog .founder-dialog-content { padding: 0; position: relative; display: flex; max-height: calc(100dvh - 36px); overflow: hidden; }
+.founder-dialog .dialog-close { z-index: 2; top: 14px; right: 15px; box-shadow: 0 3px 12px #24141a12; }
+#founder-dialog-body { overflow-y: auto; overscroll-behavior: contain; width: 100%; padding: 30px; }
+.profile-header { display: grid; grid-template-columns: 126px minmax(0,1fr); align-items: center; gap: 23px; padding: 0 25px 24px 0; border-bottom: 1px solid var(--line); }
+.profile-portrait { width: 126px; aspect-ratio: 1/1.1; border-radius: 12px; overflow: hidden; background: var(--red-soft); }
+.profile-portrait .placeholder-person { transform: scale(.82); }
+.profile-header-copy { min-width: 0; }
+.profile-header h2 { font-size: clamp(24px, 3.5vw, 34px); margin: 0; line-height: 1.15; letter-spacing: -.9px; overflow-wrap: anywhere; }
+.profile-header .profile-profession { color: #524951; margin-top: 7px; font-size: 15px; font-weight: 650; }
+.profile-header .profile-department { color: var(--muted); margin-top: 4px; font-size: 13px; line-height: 1.5; }
+.profile-header .founder-years { margin-top: 7px; margin-bottom: 0; color: var(--red-dark); font-size: 12px; }
+.profile-social { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.profile-social .button { min-height: 35px; font-size: 12px; gap: 7px; padding: 7px 11px; }
+.profile-social .button span { font-size: 15px; }
+.profile-section { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.profile-section:last-child { border-bottom: 0; padding-bottom: 0; }
+.profile-section h3 { font-size: 17px; letter-spacing: -.35px; line-height: 1.3; margin-bottom: 12px; }
+.profile-section p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.profile-section p + p { margin-top: 10px; }
+.profile-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.profile-section p + .profile-chips { margin-top: 14px; }
+.profile-chips span { display: inline-block; font-size: 12px; font-weight: 600; background: var(--red-soft); color: #9d2433; padding: 5px 10px; border-radius: 6px; line-height: 1.4; }
+.profile-timeline { display: grid; gap: 19px; position: relative; padding-left: 18px; border-left: 1px solid #f0c7cc; }
+.profile-position { position: relative; min-width: 0; }
+.profile-position::before { content: ""; position: absolute; left: -23px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px #fff0f1; }
+.position-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.position-heading h4 { margin: 0; font-size: 14px; line-height: 1.45; }
+.position-heading span { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+.profile-position p.position-company { font-weight: 700; font-size: 13px; color: var(--red-dark); margin: 3px 0 6px; line-height: 1.4; }
+.profile-position p { font-size: 13px; }
+.profile-list { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: 9px; }
+.profile-list li { color: var(--muted); font-size: 13px; line-height: 1.65; padding-left: 15px; position: relative; }
+.profile-list li::before { content: ""; position: absolute; left: 0; top: .66em; width: 5px; height: 5px; background: var(--red); border-radius: 50%; }
+@media (max-width: 1000px) { .founder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 550px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 17px; }
+  .founder-card-body { padding: 20px; }
+  .founder-dialog { width: calc(100% - 20px); max-height: calc(100% - 20px); border-radius: 15px; }
+  .founder-dialog .founder-dialog-content { max-height: calc(100dvh - 24px); }
+  #founder-dialog-body { padding: 22px 19px; }
+  .profile-header { grid-template-columns: 80px minmax(0,1fr); align-items: start; gap: 13px; padding-right: 22px; padding-bottom: 20px; }
+  .profile-portrait { width: 80px; }
+  .profile-header h2 { font-size: 23px; }
+  .profile-header .profile-profession { font-size: 13px; }
+  .profile-header .founder-role { font-size: 9px; letter-spacing: .5px; }
+  .profile-portrait .placeholder-person { transform: scale(.63); }
+  .position-heading { display: block; }
+  .position-heading span { display: inline-block; margin-top: 3px; }
+}

@@ -20,3 +20,6 @@ __pycache__/
 *.tmp
 .cache/
 .preview-check/
+
+# Private source CVs (publish professional profile summaries, not raw resumes)
+assets/images/*.pdf

@@ -31,6 +31,8 @@ Visit `http://localhost:8080`.
 
 Update `assets/js/data.js` to manage products, co-founders, and contact information. Sample content and placeholder links will be replaced before launch.
 
+Co-founder cards and detailed profiles share the same data structure. Add a portrait, professional summary, experience, education, certifications, and professional links to populate a profile. Source CV PDFs in `assets/images/` are ignored by Git and should not be published with the website.
+
 ---
 
 © BinexLab. All rights reserved.
