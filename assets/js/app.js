@@ -205,4 +205,23 @@
   renderFounders();
   renderContact();
   $("#year").textContent = new Date().getFullYear();
+
+  // Keep both page scroll controls available and disable the current endpoint.
+  const scrollTopButton = $("#scroll-to-top");
+  const scrollBottomButton = $("#scroll-to-bottom");
+  const scrollRoot = document.scrollingElement || document.documentElement;
+  const endPosition = () => Math.max(0, scrollRoot.scrollHeight - scrollRoot.clientHeight);
+  const updateScrollControls = () => {
+    const position = scrollRoot.scrollTop;
+    scrollTopButton.disabled = position <= 2;
+    scrollBottomButton.disabled = position >= endPosition() - 2;
+  };
+  const scrollPage = top => window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  scrollTopButton.addEventListener("click", () => scrollPage(0));
+  scrollBottomButton.addEventListener("click", () => scrollPage(endPosition()));
+  window.addEventListener("scroll", updateScrollControls, { passive: true });
+  window.addEventListener("resize", updateScrollControls, { passive: true });
+  window.addEventListener("load", updateScrollControls, { once: true });
+  if ("ResizeObserver" in window) new ResizeObserver(updateScrollControls).observe(document.body);
+  updateScrollControls();
 })();
